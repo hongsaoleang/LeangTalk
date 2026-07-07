@@ -1,0 +1,51 @@
+﻿# ===== Backend (Django) =====
+# Python virtual environment (recreate with: python -m venv venv)
+leangcall_backend/venv/
+
+# Database (contains user data — don't share)
+leangcall_backend/db.sqlite3
+
+# Uploaded media files (user avatars, attachments)
+leangcall_backend/media/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Backend logs
+backend.log
+*.log
+
+# ===== Frontend (Vue/Vite) =====
+# Node modules (recreate with: npm install)
+leangcall_frontend/node_modules/
+
+# Build output (recreate with: npm run build)
+leangcall_frontend/dist/
+
+# Screenshots
+leangcall_frontend/shots/
+shots/
+
+# ===== Certificates (PRIVATE — never share) =====
+certs/
+*.pem
+*.key
+*.crt
+
+# ===== Scripts output / temp =====
+.agents/
+
+# ===== OS / Editor =====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+# Environment files (keep .env.example, ignore .env)
+.env
+.env.local
+.env.production
+.env.*.local

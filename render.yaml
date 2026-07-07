@@ -1,0 +1,36 @@
+﻿services:
+  # ---- Backend (Django + Daphne for WebSockets) ----
+  - type: web
+    name: leangtalk-api
+    env: python
+    rootDir: leangcall_backend
+    buildCommand: pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py collectstatic --noinput
+    startCommand: daphne config.asgi:application --port $PORT --host 0.0.0.0
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: False
+      - key: ALLOWED_HOSTS
+        value: leangtalk-api.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://leangtalk-frontend.vercel.app
+      - key: DATABASE_URL
+        fromDatabase:
+          name: leangtalk-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: leangtalk-redis
+          property: connectionString
+
+  # ---- Redis for WebSocket channel layer ----
+  - type: redis
+    name: leangtalk-redis
+    ipAllowList: []
+
+databases:
+  - name: leangtalk-db
+    databaseName: leangtalk
+    user: leangtalk
